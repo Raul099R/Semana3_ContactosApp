@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContactosApp.Views.ContactoPage"
+             Title="Ingresar Contacto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <Label Text="Tipo de Identificación" />
+            <Picker x:Name="pickerTipoId"
+                    Title="Seleccione"
+                    ItemsSource="{Binding TiposIdentificacion}"
+                    SelectedItem="{Binding TipoId}" />
+
+            <Label Text="Identificación" />
+            <Entry Placeholder="Ingrese su identificación"
+                   Text="{Binding Identificacion}" />
+
+            <Label Text="Nombres" />
+            <Entry Placeholder="Ingrese nombres"
+                   Text="{Binding Nombres}" />
+
+            <Label Text="Apellidos" />
+            <Entry Placeholder="Ingrese apellidos"
+                   Text="{Binding Apellidos}" />
+
+            <Label Text="Fecha de nacimiento" />
+            <DatePicker Date="{Binding Fecha}" />
+
+            <Label Text="Correo electrónico" />
+            <Entry Placeholder="ejemplo@correo.com"
+                   Text="{Binding Correo}"
+                   Keyboard="Email" />
+
+            <Label Text="Salario" />
+            <Entry Placeholder="Ingrese salario"
+                   Text="{Binding Salario}"
+                   Keyboard="Numeric" />
+
+            <Button Text="Ver Detalle"
+                    Command="{Binding VerDetalleCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContactosApp.Views.DetallePage"
+             Title="Detalle del Contacto">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <!-- Estilo para títulos -->
+            <Style x:Key="CampoTitulo" TargetType="Label">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="TextColor" Value="DarkOliveGreen" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <!-- Estilo para valores -->
+            <Style x:Key="CampoValor" TargetType="Label">
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="TextColor" Value="Black" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Imagen decorativa o logo -->
+           <!-- <Image Source="logo.png"
+                   HeightRequest="100"
+                   HorizontalOptions="Center" /> -->
+
+            <Label Text="Tipo de Identificación:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.TipoId}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Identificación:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Identificacion}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Nombres:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Nombres}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Apellidos:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Apellidos}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Fecha de nacimiento:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Fecha, StringFormat='{0:dd/MM/yyyy}'}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Correo electrónico:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Correo}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Salario:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.Salario, StringFormat='USD {0:N2}'}" Style="{StaticResource CampoValor}" />
+
+            <Label Text="Aporte al IESS:" Style="{StaticResource CampoTitulo}" />
+            <Label Text="{Binding Contacto.AporteIESS, StringFormat='USD {0:N2}'}" Style="{StaticResource CampoValor}" />
+
+            <Button Text="Exportar a archivo .txt"
+        Command="{Binding ExportarCommand}"
+        BackgroundColor="Green"
+        TextColor="White"
+      
+                Margin="0,30,0,0" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
